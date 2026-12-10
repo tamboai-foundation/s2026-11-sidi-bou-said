@@ -5,6 +5,7 @@
 *.keystore
 *.jks
 secrets.*
+.fvm/
 
 # Système et éditeurs
 .DS_Store
