@@ -34,3 +34,7 @@ Les écrans ne changent pas : votre travail est de **concevoir vos modèles TMod
 ## Charte
 Rouge principal `#E0262D` : `packages/ngoma_design/lib/src/foundations/ngoma_colors.dart`.
 `NgomaMvpMode` doit rester à `false`.
+
+[//]: # (- Test Git : Chrétien KAMDEU)
+
+- Test Git : Olale Coumba Sam
