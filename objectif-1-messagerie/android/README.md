@@ -36,3 +36,5 @@ Rouge principal `#E0262D` : `packages/ngoma_design/lib/src/foundations/ngoma_col
 `NgomaMvpMode` doit rester à `false`.
 
 [//]: # (- Test Git : Chrétien KAMDEU)
+
+- Test Git : Olale Coumba Sam
