@@ -6,13 +6,21 @@ import ai.tambo.tmodeler.db.Tdb
 import ai.tambo.tmodeler.modeler.TModeler
 import android.app.Application
 
+import ai.tambo.foundation.ngoma.models.Commentaire
+import ai.tambo.foundation.ngoma.models.Conversation
+import ai.tambo.foundation.ngoma.models.Like
+import ai.tambo.foundation.ngoma.models.Message
+import ai.tambo.foundation.ngoma.models.Publication
+import ai.tambo.foundation.ngoma.models.User
+
 /**
  * TModeler initialisation (Maven Central: co.tamboai:TModeler).
  * Local SQLite only: the UI currently talks to mocks (see README.md).
  */
+
 object NGomaTm {
     /** Increment to restart every device from an empty database. */
-    const val DB_VERSION = 1
+    const val DB_VERSION = 2
 
     private var started = false
 
@@ -34,5 +42,11 @@ object NGomaTm {
             )
 
         Note.tms.commit()
+        User.tms.commit()
+        Conversation.tms.commit()
+        Message.tms.commit()
+        Publication.tms.commit()
+        Commentaire.tms.commit()
+        Like.tms.commit()
     }
 }
