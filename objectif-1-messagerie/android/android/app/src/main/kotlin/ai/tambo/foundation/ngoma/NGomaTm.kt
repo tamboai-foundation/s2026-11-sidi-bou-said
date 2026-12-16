@@ -10,6 +10,7 @@ import ai.tambo.foundation.ngoma.models.Commentaire
 import ai.tambo.foundation.ngoma.models.Conversation
 import ai.tambo.foundation.ngoma.models.Like
 import ai.tambo.foundation.ngoma.models.Message
+import ai.tambo.foundation.ngoma.models.MessageReaction
 import ai.tambo.foundation.ngoma.models.Publication
 import ai.tambo.foundation.ngoma.models.User
 
@@ -20,7 +21,7 @@ import ai.tambo.foundation.ngoma.models.User
 
 object NGomaTm {
     /** Increment to restart every device from an empty database. */
-    const val DB_VERSION = 2
+    const val DB_VERSION = 3
 
     private var started = false
 
@@ -45,6 +46,7 @@ object NGomaTm {
         User.tms.commit()
         Conversation.tms.commit()
         Message.tms.commit()
+        MessageReaction.tms.commit()
         Publication.tms.commit()
         Commentaire.tms.commit()
         Like.tms.commit()
