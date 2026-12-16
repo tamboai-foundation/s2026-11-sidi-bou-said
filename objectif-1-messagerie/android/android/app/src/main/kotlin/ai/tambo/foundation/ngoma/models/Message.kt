@@ -24,6 +24,7 @@ class Message : TModel<Message>() {
     var clientMessageId = IntField().default(0)
     var isEdited = BoolField().default(false)
     var isDeleted = BoolField().default(false)
+    var isRead = BoolField().default(false)
     var isForwarded = BoolField().default(false)
     var delivery = TextField().default("sent")
     var createdAt = TimeField()
@@ -41,6 +42,7 @@ class Message : TModel<Message>() {
     @TMignore var clientMessageId_ by clientMessageId
     @TMignore var isEdited_ by isEdited
     @TMignore var isDeleted_ by isDeleted
+    @TMignore var isRead_ by isRead
     @TMignore var isForwarded_ by isForwarded
     @TMignore var delivery_ by delivery
     @TMignore var createdAt_ by createdAt
