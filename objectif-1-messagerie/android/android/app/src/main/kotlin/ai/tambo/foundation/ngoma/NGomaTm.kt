@@ -13,6 +13,7 @@ import ai.tambo.foundation.ngoma.models.Message
 import ai.tambo.foundation.ngoma.models.MessageReaction
 import ai.tambo.foundation.ngoma.models.Publication
 import ai.tambo.foundation.ngoma.models.User
+import ai.tambo.foundation.ngoma.models.Session
 
 /**
  * TModeler initialisation (Maven Central: co.tamboai:TModeler).
@@ -50,5 +51,6 @@ object NGomaTm {
         Publication.tms.commit()
         Commentaire.tms.commit()
         Like.tms.commit()
+        Session.tms.commit()
     }
 }
