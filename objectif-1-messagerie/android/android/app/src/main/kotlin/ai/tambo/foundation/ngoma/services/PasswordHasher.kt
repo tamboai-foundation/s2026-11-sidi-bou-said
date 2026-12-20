@@ -1,7 +1,7 @@
 package ai.tambo.foundation.ngoma.services
 
+import android.util.Base64
 import java.security.SecureRandom
-import java.util.Base64
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
@@ -9,6 +9,9 @@ import javax.crypto.spec.PBEKeySpec
 object PasswordHasher {
     private const val ITERATIONS = 120_000
     private const val KEY_BITS = 256
+
+    private fun b64(b: ByteArray): String = Base64.encodeToString(b, Base64.NO_WRAP)
+    private fun unb64(s: String): ByteArray = Base64.decode(s, Base64.NO_WRAP)
 
     private fun derive(algo: String, password: String, salt: ByteArray, iterations: Int): ByteArray =
         SecretKeyFactory.getInstance(algo)
@@ -23,17 +26,15 @@ object PasswordHasher {
         val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }
         val a = algo()
         val h = derive(a, password, salt, ITERATIONS)
-        val enc = Base64.getEncoder()
-        return "$a$$ITERATIONS$${enc.encodeToString(salt)}$${enc.encodeToString(h)}"
+        return "$a$$ITERATIONS$${b64(salt)}$${b64(h)}"
     }
 
     fun verify(password: String, stored: String): Boolean {
         val p = stored.split("$")
         if (p.size != 4) return false
         return try {
-            val dec = Base64.getDecoder()
-            val h = derive(p[0], password, dec.decode(p[2]), p[1].toInt())
-            java.security.MessageDigest.isEqual(h, dec.decode(p[3]))
+            val h = derive(p[0], password, unb64(p[2]), p[1].toInt())
+            java.security.MessageDigest.isEqual(h, unb64(p[3]))
         } catch (e: Exception) { false }
     }
 }
