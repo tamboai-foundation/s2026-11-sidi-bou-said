@@ -1,10 +1,9 @@
 ﻿import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ngoma/core/providers/user_provider.dart';
-
-import 'social_bridge_mock.dart';
+import 'users_bridge_native.dart';
 import 'social_models.dart';
-
+import 'social_bridge_mock.dart';
 export 'social_models.dart';
 
 /// Interface UI <-> TModeler : gestion des utilisateurs (M1 SI, module 1).
@@ -39,11 +38,15 @@ abstract class VideoBridge implements Listenable {
   void toggleCommentLike(int commentId);
 }
 
-// Point de bascule mock -> TModeler : remplacer ces deux providers par des implémentations TModeler.
-final usersBridgeProvider = Provider<UsersBridge>(
-  (ref) => UsersBridgeMock(meName: () => ref.read(userProvider).fullName),
-);
-
+final usersBridgeProvider = Provider<UsersBridge>((ref) {
+  // On recrée le pont à chaque changement d'utilisateur connecté.
+  ref.watch(userProvider.select((user) => user.id));
+  final bridge = UsersBridgeNative(
+    meName: () => ref.read(userProvider).fullName,
+  );
+  ref.onDispose(bridge.dispose);
+  return bridge;
+});
 final videoBridgeProvider = Provider<VideoBridge>(
   (ref) => VideoBridgeMock(),
 );
