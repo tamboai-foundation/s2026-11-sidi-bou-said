@@ -376,11 +376,14 @@ class _CommentsSheet extends ConsumerStatefulWidget {
 
 class _CommentsSheetState extends ConsumerState<_CommentsSheet> {
   final TextEditingController _text = TextEditingController();
+  final FocusNode _focus = FocusNode();
+
   PostComment? _replyTo;
   PostComment? _editing;
 
   @override
   void dispose() {
+    _focus.dispose();
     _text.dispose();
     super.dispose();
   }
@@ -448,10 +451,14 @@ class _CommentsSheetState extends ConsumerState<_CommentsSheet> {
                                 child: Text('${c.likes.contains(me) ? '❤️' : '🤍'} ${c.likes.length}', style: const TextStyle(fontSize: 12)),
                               ),
                               GestureDetector(
-                                onTap: () => setState(() {
-                                  _replyTo = c;
-                                  _editing = null;
-                                }),
+                                onTap: () {
+                                  setState(() {
+                                    _replyTo = c;
+                                    _editing = null;
+                                    _text.clear();
+                                  });
+                                  _focus.requestFocus();
+                                },
                                 child: const Text('Répondre', style: TextStyle(fontSize: 12)),
                               ),
                               if (c.authorId == me)

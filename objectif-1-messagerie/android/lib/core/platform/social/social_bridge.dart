@@ -5,6 +5,8 @@ import 'package:ngoma/core/providers/user_provider.dart';
 import 'social_bridge_mock.dart';
 import 'social_models.dart';
 
+import 'video_bridge_tmodeler.dart';
+
 export 'social_models.dart';
 
 /// Interface UI <-> TModeler : gestion des utilisateurs (M1 SI, module 1).
@@ -45,5 +47,7 @@ final usersBridgeProvider = Provider<UsersBridge>(
 );
 
 final videoBridgeProvider = Provider<VideoBridge>(
-  (ref) => VideoBridgeMock(),
+      (ref) => VideoBridgeTModeler(
+    currentUserId: () => ref.read(usersBridgeProvider).me.id,
+  ),
 );
