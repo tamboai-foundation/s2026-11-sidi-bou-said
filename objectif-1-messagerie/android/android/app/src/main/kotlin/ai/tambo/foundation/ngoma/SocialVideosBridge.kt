@@ -64,7 +64,7 @@ object SocialVideosBridge {
                         "getFeed" -> {
                             val authorFilter = call.argument<Number>("userId")?.toLong()
                             val list = TGate.dataResult<List<Map<String, Any?>>>(emptyList()) {
-                                val allLikes = Like.tms.all()
+                                val allLikes = Like.tms.all()git
                                 val pubs = if (authorFilter != null) {
                                     val author = User.tms.get(authorFilter)
                                     if (author == null) emptyList()
