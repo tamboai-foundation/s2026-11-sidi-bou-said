@@ -7,6 +7,6 @@ import io.flutter.embedding.engine.FlutterEngine
 class MainActivity : FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        AccountChannel.register(flutterEngine)
+        PublicationChannelHandler(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 }
