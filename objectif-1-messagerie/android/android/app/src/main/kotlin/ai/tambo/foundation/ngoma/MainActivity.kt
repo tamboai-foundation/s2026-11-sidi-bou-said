@@ -1,5 +1,6 @@
 package ai.tambo.foundation.ngoma
 
+import ai.tambo.foundation.ngoma.channels.AccountChannel
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 
